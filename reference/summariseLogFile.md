@@ -8,7 +8,8 @@ Summarise and extract the information of a log file into a
 ``` r
 summariseLogFile(
   logFile = getOption("omopgenerics.logFile"),
-  cdmName = "unknown"
+  cdmName = "unknown",
+  exportMessage = "Exporting log file"
 )
 ```
 
@@ -23,6 +24,11 @@ summariseLogFile(
 
   Name of the cdm for the `summarised_result` object.
 
+- exportMessage:
+
+  String with the final message of log file export. *cli* expressions in
+  braces are evaluated in the calling environment.
+
 ## Value
 
 A `summarised_result` with the information from the log file.
@@ -35,18 +41,18 @@ library(dplyr)
 logFile <- tempfile(pattern = "log_{date}_{time}", fileext = ".txt")
 createLogFile(logFile = logFile)
 #> ! Overwriting current log file
-#> ℹ Creating log file: /tmp/RtmpZqbNfA/log_2026_09_08_16_23_0019ac4d9607db.txt.
-#> [2026-09-08 16:23:00] - Log file created
+#> ℹ Creating log file: /tmp/RtmpzuMl5M/log_2026_12_23_22_09_491b5b3d0bd3d8.txt.
+#> ℹ [2026-12-23 22:09:49] - Log file created
 
 logMessage("Starting analysis")
-#> [2026-09-08 16:23:00] - Starting analysis
+#> [2026-12-23 22:09:49] - Starting analysis
 1 + 1
 #> [1] 2
 logMessage("Analysis finished")
-#> [2026-09-08 16:23:00] - Analysis finished
+#> [2026-12-23 22:09:49] - Analysis finished
 
 res <- summariseLogFile()
-#> [2026-09-08 16:23:00] - Exporting log file
+#> ℹ [2026-12-23 22:09:49] - Exporting log file
 
 glimpse(res)
 #> Rows: 7
@@ -58,10 +64,10 @@ glimpse(res)
 #> $ strata_name      <chr> "log_id", "log_id", "log_id", "log_id", "log_id", "lo…
 #> $ strata_level     <chr> "1", "1", "2", "2", "3", "3", "4"
 #> $ variable_name    <chr> "Log file created", "Log file created", "Starting ana…
-#> $ variable_level   <chr> NA, NA, NA, NA, NA, NA, NA
+#> $ variable_level   <chr> "INFO", "INFO", NA, NA, NA, NA, "INFO"
 #> $ estimate_name    <chr> "date_time", "elapsed_time", "date_time", "elapsed_ti…
 #> $ estimate_type    <chr> "character", "integer", "character", "integer", "char…
-#> $ estimate_value   <chr> "2026-09-08 16:23:00", "0", "2026-09-08 16:23:00", "0…
+#> $ estimate_value   <chr> "2026-12-23 22:09:49", "0", "2026-12-23 22:09:49", "0…
 #> $ additional_name  <chr> "overall", "overall", "overall", "overall", "overall"…
 #> $ additional_level <chr> "overall", "overall", "overall", "overall", "overall"…
 
@@ -69,8 +75,8 @@ tidy(res)
 #> # A tibble: 4 × 6
 #>   cdm_name log_id variable_name      variable_level date_time       elapsed_time
 #>   <chr>    <chr>  <chr>              <chr>          <chr>                  <int>
-#> 1 unknown  1      Log file created   NA             2026-09-08 16:…            0
-#> 2 unknown  2      Starting analysis  NA             2026-09-08 16:…            0
-#> 3 unknown  3      Analysis finished  NA             2026-09-08 16:…            0
-#> 4 unknown  4      Exporting log file NA             2026-09-08 16:…           NA
+#> 1 unknown  1      Log file created   INFO           2026-12-23 22:…            0
+#> 2 unknown  2      Starting analysis  NA             2026-12-23 22:…            0
+#> 3 unknown  3      Analysis finished  NA             2026-12-23 22:…            0
+#> 4 unknown  4      Exporting log file INFO           2026-12-23 22:…           NA
 ```

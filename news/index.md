@@ -1,6 +1,43 @@
 # Changelog
 
+## omopgenerics 1.4.3
+
+CRAN release: 2026-12-23
+
+- Add logLevel for logging by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#904](https://github.com/darwin-eu/omopgenerics/issues/904)
+- Allow tidyselect expressions and renaming when subsetting codelists by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#903](https://github.com/darwin-eu/omopgenerics/issues/903)
+- explicitly export dates using %Y-%m-%d format by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#898](https://github.com/darwin-eu/omopgenerics/issues/898)
+- Customise log messages by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#896](https://github.com/darwin-eu/omopgenerics/issues/896)
+- Report better errors for result ids by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#909](https://github.com/darwin-eu/omopgenerics/issues/909)
+- Prevent preserved words to be included in settings by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#908](https://github.com/darwin-eu/omopgenerics/issues/908)
+- better error message for codelists by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#907](https://github.com/darwin-eu/omopgenerics/issues/907)
+- fix edge case for empty vectors by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#906](https://github.com/darwin-eu/omopgenerics/issues/906)
+- safe parsing columns at import codelists by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#905](https://github.com/darwin-eu/omopgenerics/issues/905)
+- update assert functionalities by
+  [@catalamarti](https://github.com/catalamarti) in
+  [\#910](https://github.com/darwin-eu/omopgenerics/issues/910)
+
 ## omopgenerics 1.4.2
+
+CRAN release: 2026-09-08
 
 - Use read.csv to import codelsits by
   [@edward-burn](https://github.com/edward-burn) in

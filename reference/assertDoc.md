@@ -10,7 +10,9 @@ Helper for consistent documentation of assertion functions.
 
 - length:
 
-  Required length. If `NULL` length is not checked.
+  Required length or an inclusive range of lengths. A single value
+  requires an exact length; two values specify the minimum and maximum
+  allowed lengths. If `NULL`, length is not checked.
 
 - na:
 
@@ -22,7 +24,8 @@ Helper for consistent documentation of assertion functions.
 
 - empty:
 
-  Whether it can be empty.
+  Whether zero elements or rows are allowed. If `FALSE` and no size
+  constraint is supplied, at least one element or row is required.
 
 - unique:
 

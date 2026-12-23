@@ -23,11 +23,12 @@ assertTrue(
 
 - null:
 
-  Whether it can be NULL.
+  Whether it can be `NULL`.
 
 - empty:
 
-  Whether it can be empty.
+  Whether zero elements or rows are allowed. If `FALSE` and no size
+  constraint is supplied, at least one element or row is required.
 
 - nm:
 
@@ -36,7 +37,7 @@ assertTrue(
 
 - call:
 
-  Call argument that will be passed to `cli`.
+  Call argument passed to `cli` functions.
 
 - msg:
 

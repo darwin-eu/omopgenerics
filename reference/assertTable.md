@@ -33,11 +33,13 @@ assertTable(
 
 - numberColumns:
 
-  Number of columns that it has to contain.
+  A single value for the exact number of columns, or two values for the
+  inclusive minimum and maximum number of columns.
 
 - numberRows:
 
-  Number of rows that it has to contain.
+  A single value for the exact number of rows, or two values for the
+  inclusive minimum and maximum number of rows.
 
 - columns:
 
@@ -49,11 +51,12 @@ assertTable(
 
 - null:
 
-  Whether it can be NULL.
+  Whether it can be `NULL`.
 
 - empty:
 
-  Whether it can be empty.
+  Whether zero elements or rows are allowed. If `FALSE` and no size
+  constraint is supplied, at least one element or row is required.
 
 - unique:
 
@@ -66,7 +69,7 @@ assertTable(
 
 - call:
 
-  Call argument that will be passed to `cli`.
+  Call argument passed to `cli` functions.
 
 - msg:
 

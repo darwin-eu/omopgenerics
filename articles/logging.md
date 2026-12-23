@@ -33,29 +33,29 @@ library(omopgenerics, warn.conflicts = FALSE)
 
 # create the log file
 createLogFile(logFile = tempfile(pattern = "log_{date}_{time}"))
-#> ℹ Creating log file: /tmp/RtmpjnAWdY/log_2026_09_08_16_23_2225bb7a759776.txt.
-#> [2026-09-08 16:23:22] - Log file created
+#> ℹ Creating log file: /tmp/RtmpVIixHp/log_2026_12_23_22_10_10276b7715c8ad.txt.
+#> ℹ [2026-12-23 22:10:10] - Log file created
 
 # study
 logMessage("Generating random numbers")
-#> [2026-09-08 16:23:22] - Generating random numbers
+#> [2026-12-23 22:10:10] - Generating random numbers
 x <- runif(1e6)
 
 logMessage("Calculating the sum")
-#> [2026-09-08 16:23:23] - Calculating the sum
+#> [2026-12-23 22:10:10] - Calculating the sum
 result <- sum(x)
 
 # export logger to a `summarised_result`
 log <- summariseLogFile()
-#> [2026-09-08 16:23:23] - Exporting log file
+#> ℹ [2026-12-23 22:10:10] - Exporting log file
 
 # content of the log file
 readLines(getOption("omopgenerics.logFile")) |>
   cat(sep = "\n")
-#> [2026-09-08 16:23:22] - Log file created
-#> [2026-09-08 16:23:22] - Generating random numbers
-#> [2026-09-08 16:23:23] - Calculating the sum
-#> [2026-09-08 16:23:23] - Exporting log file
+#> [2026-12-23 22:10:10] - [INFO] - Log file created
+#> [2026-12-23 22:10:10] - Generating random numbers
+#> [2026-12-23 22:10:10] - Calculating the sum
+#> [2026-12-23 22:10:10] - [INFO] - Exporting log file
 
 # `summarised_result` object
 log
@@ -78,7 +78,7 @@ settings(log)
 #> # A tibble: 1 × 8
 #>   result_id result_type     package_name package_version group strata additional
 #>       <int> <chr>           <chr>        <chr>           <chr> <chr>  <chr>     
-#> 1         1 summarise_log_… omopgenerics 1.4.2           ""    log_id ""        
+#> 1         1 summarise_log_… omopgenerics 1.4.3           ""    log_id ""        
 #> # ℹ 1 more variable: min_cell_count <chr>
 
 # tidy version of the `summarised_result`
@@ -86,10 +86,10 @@ tidy(log)
 #> # A tibble: 4 × 6
 #>   cdm_name log_id variable_name            variable_level date_time elapsed_time
 #>   <chr>    <chr>  <chr>                    <chr>          <chr>            <int>
-#> 1 unknown  1      Log file created         NA             2026-09-…            0
-#> 2 unknown  2      Generating random numbe… NA             2026-09-…            1
-#> 3 unknown  3      Calculating the sum      NA             2026-09-…            0
-#> 4 unknown  4      Exporting log file       NA             2026-09-…           NA
+#> 1 unknown  1      Log file created         INFO           2026-12-…            0
+#> 2 unknown  2      Generating random numbe… NA             2026-12-…            0
+#> 3 unknown  3      Calculating the sum      NA             2026-12-…            0
+#> 4 unknown  4      Exporting log file       INFO           2026-12-…           NA
 ```
 
 Note that if the `logFile` is not created, the
@@ -109,17 +109,17 @@ library(tidyr, warn.conflicts = FALSE)
 
 # create the log file
 createLogFile(logFile = tempfile(pattern = "log_{date}_{time}"))
-#> ℹ Creating log file: /tmp/RtmpjnAWdY/log_2026_09_08_16_23_2325bb65cc9915.txt.
-#> [2026-09-08 16:23:23] - Log file created
+#> ℹ Creating log file: /tmp/RtmpVIixHp/log_2026_12_23_22_10_10276b48cee701.txt.
+#> ℹ [2026-12-23 22:10:10] - Log file created
 
 # start analysis
 logMessage("Defining toy data")
-#> [2026-09-08 16:23:23] - Defining toy data
+#> [2026-12-23 22:10:10] - Defining toy data
 n <- 1e5
 x <- tibble(person_id = seq_len(n), age = rnorm(n = n, mean = 55, sd = 20))
 
 logMessage("Summarise toy data")
-#> [2026-09-08 16:23:23] - Summarise toy data
+#> [2026-12-23 22:10:10] - Summarise toy data
 res <- x |>
   summarise(
     `number subjects_count` = n(),
@@ -152,7 +152,7 @@ res <- x |>
 # res is a summarised_result object that we can export using `exportSummarisedResult()`
 tempDir <- tempdir()
 exportSummarisedResult(res, path = tempDir)
-#> [2026-09-08 16:23:23] - Exporting log file
+#> ℹ [2026-12-23 22:10:10] - Exporting log file
 ```
 
 [`exportSummarisedResult()`](https://darwin-eu.github.io/omopgenerics/reference/exportSummarisedResult.md)
@@ -162,8 +162,8 @@ also exported the log file. Let’s inspect it by importing the exported
 ``` r
 
 result <- importSummarisedResult(tempDir)
-#> Reading file: results_mock data_2026_09_08.csv.
-#> Converting to summarised_result: results_mock data_2026_09_08.
+#> Reading file: results_mock data_2026_12_23.csv.
+#> Converting to summarised_result: results_mock data_2026_12_23.
 ```
 
 We can see that the log file is exported by looking for
@@ -179,7 +179,7 @@ result |>
 #> $ result_id       <int> 1, 2
 #> $ result_type     <chr> "", "summarise_log_file"
 #> $ package_name    <chr> "", "omopgenerics"
-#> $ package_version <chr> "", "1.4.2"
+#> $ package_version <chr> "", "1.4.3"
 #> $ group           <chr> "", ""
 #> $ strata          <chr> "", "log_id"
 #> $ additional      <chr> "", ""
@@ -197,8 +197,8 @@ result |>
 #> # A tibble: 4 × 6
 #>   cdm_name  log_id variable_name      variable_level date_time      elapsed_time
 #>   <chr>     <chr>  <chr>              <chr>          <chr>                 <int>
-#> 1 mock data 1      Log file created   NA             2026-09-08 16…            0
-#> 2 mock data 2      Defining toy data  NA             2026-09-08 16…            0
-#> 3 mock data 3      Summarise toy data NA             2026-09-08 16…            0
-#> 4 mock data 4      Exporting log file NA             2026-09-08 16…           NA
+#> 1 mock data 1      Log file created   INFO           2026-12-23 22…            0
+#> 2 mock data 2      Defining toy data  NA             2026-12-23 22…            0
+#> 3 mock data 3      Summarise toy data NA             2026-12-23 22…            0
+#> 4 mock data 4      Exporting log file INFO           2026-12-23 22…           NA
 ```

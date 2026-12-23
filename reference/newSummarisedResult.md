@@ -20,7 +20,8 @@ newSummarisedResult(
 
 - settings:
 
-  Settings for the summarised_result object.
+  Settings for the summarised_result object. Apart from the required
+  `result_id`, settings must not use summarised_result column names.
 
 - .softValidation:
 

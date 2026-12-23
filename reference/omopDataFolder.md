@@ -24,10 +24,10 @@ The OMOP data folder.
 ``` r
 # \donttest{
 omopDataFolder()
-#> [1] "/tmp/RtmpZqbNfA/OMOP_DATA_FOLDER"
+#> [1] "/tmp/RtmpzuMl5M/OMOP_DATA_FOLDER"
 omopDataFolder(file.path(tempdir(), "OMOP_DATA"))
-#> ℹ Creating /tmp/RtmpZqbNfA/OMOP_DATA.
+#> ℹ Creating /tmp/RtmpzuMl5M/OMOP_DATA.
 omopDataFolder()
-#> [1] "/tmp/RtmpZqbNfA/OMOP_DATA"
+#> [1] "/tmp/RtmpzuMl5M/OMOP_DATA"
 # }
 ```
