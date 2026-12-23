@@ -33,29 +33,29 @@ library(omopgenerics, warn.conflicts = FALSE)
 
 # create the log file
 createLogFile(logFile = tempfile(pattern = "log_{date}_{time}"))
-#> ℹ Creating log file: /tmp/RtmpVIixHp/log_2026_12_23_22_10_10276b7715c8ad.txt.
-#> ℹ [2026-12-23 22:10:10] - Log file created
+#> ℹ Creating log file: /tmp/RtmpzdlBCk/log_2026_12_23_22_14_3926421582747.txt.
+#> ℹ [2026-12-23 22:14:40] - Log file created
 
 # study
 logMessage("Generating random numbers")
-#> [2026-12-23 22:10:10] - Generating random numbers
+#> [2026-12-23 22:14:40] - Generating random numbers
 x <- runif(1e6)
 
 logMessage("Calculating the sum")
-#> [2026-12-23 22:10:10] - Calculating the sum
+#> [2026-12-23 22:14:40] - Calculating the sum
 result <- sum(x)
 
 # export logger to a `summarised_result`
 log <- summariseLogFile()
-#> ℹ [2026-12-23 22:10:10] - Exporting log file
+#> ℹ [2026-12-23 22:14:40] - Exporting log file
 
 # content of the log file
 readLines(getOption("omopgenerics.logFile")) |>
   cat(sep = "\n")
-#> [2026-12-23 22:10:10] - [INFO] - Log file created
-#> [2026-12-23 22:10:10] - Generating random numbers
-#> [2026-12-23 22:10:10] - Calculating the sum
-#> [2026-12-23 22:10:10] - [INFO] - Exporting log file
+#> [2026-12-23 22:14:40] - [INFO] - Log file created
+#> [2026-12-23 22:14:40] - Generating random numbers
+#> [2026-12-23 22:14:40] - Calculating the sum
+#> [2026-12-23 22:14:40] - [INFO] - Exporting log file
 
 # `summarised_result` object
 log
@@ -109,17 +109,17 @@ library(tidyr, warn.conflicts = FALSE)
 
 # create the log file
 createLogFile(logFile = tempfile(pattern = "log_{date}_{time}"))
-#> ℹ Creating log file: /tmp/RtmpVIixHp/log_2026_12_23_22_10_10276b48cee701.txt.
-#> ℹ [2026-12-23 22:10:10] - Log file created
+#> ℹ Creating log file: /tmp/RtmpzdlBCk/log_2026_12_23_22_14_4026427fa36410.txt.
+#> ℹ [2026-12-23 22:14:40] - Log file created
 
 # start analysis
 logMessage("Defining toy data")
-#> [2026-12-23 22:10:10] - Defining toy data
+#> [2026-12-23 22:14:40] - Defining toy data
 n <- 1e5
 x <- tibble(person_id = seq_len(n), age = rnorm(n = n, mean = 55, sd = 20))
 
 logMessage("Summarise toy data")
-#> [2026-12-23 22:10:10] - Summarise toy data
+#> [2026-12-23 22:14:40] - Summarise toy data
 res <- x |>
   summarise(
     `number subjects_count` = n(),
@@ -152,7 +152,7 @@ res <- x |>
 # res is a summarised_result object that we can export using `exportSummarisedResult()`
 tempDir <- tempdir()
 exportSummarisedResult(res, path = tempDir)
-#> ℹ [2026-12-23 22:10:10] - Exporting log file
+#> ℹ [2026-12-23 22:14:40] - Exporting log file
 ```
 
 [`exportSummarisedResult()`](https://darwin-eu.github.io/omopgenerics/reference/exportSummarisedResult.md)

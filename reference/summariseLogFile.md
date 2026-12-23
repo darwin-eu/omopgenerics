@@ -41,18 +41,18 @@ library(dplyr)
 logFile <- tempfile(pattern = "log_{date}_{time}", fileext = ".txt")
 createLogFile(logFile = logFile)
 #> ! Overwriting current log file
-#> ℹ Creating log file: /tmp/RtmpzuMl5M/log_2026_12_23_22_09_491b5b3d0bd3d8.txt.
-#> ℹ [2026-12-23 22:09:49] - Log file created
+#> ℹ Creating log file: /tmp/RtmpoYi7xl/log_2026_12_23_22_14_161a347c1d0644.txt.
+#> ℹ [2026-12-23 22:14:16] - Log file created
 
 logMessage("Starting analysis")
-#> [2026-12-23 22:09:49] - Starting analysis
+#> [2026-12-23 22:14:16] - Starting analysis
 1 + 1
 #> [1] 2
 logMessage("Analysis finished")
-#> [2026-12-23 22:09:49] - Analysis finished
+#> [2026-12-23 22:14:16] - Analysis finished
 
 res <- summariseLogFile()
-#> ℹ [2026-12-23 22:09:49] - Exporting log file
+#> ℹ [2026-12-23 22:14:16] - Exporting log file
 
 glimpse(res)
 #> Rows: 7
@@ -67,7 +67,7 @@ glimpse(res)
 #> $ variable_level   <chr> "INFO", "INFO", NA, NA, NA, NA, "INFO"
 #> $ estimate_name    <chr> "date_time", "elapsed_time", "date_time", "elapsed_ti…
 #> $ estimate_type    <chr> "character", "integer", "character", "integer", "char…
-#> $ estimate_value   <chr> "2026-12-23 22:09:49", "0", "2026-12-23 22:09:49", "0…
+#> $ estimate_value   <chr> "2026-12-23 22:14:16", "0", "2026-12-23 22:14:16", "0…
 #> $ additional_name  <chr> "overall", "overall", "overall", "overall", "overall"…
 #> $ additional_level <chr> "overall", "overall", "overall", "overall", "overall"…
 
